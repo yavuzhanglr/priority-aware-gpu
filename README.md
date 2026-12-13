@@ -65,16 +65,15 @@ Compared with FIFO, the MILP admitted **11.65% more HP GPU-hours** and **17.96% 
 
 ### Reproduce the runtime comparison
 
-Table III uses measurements from two earlier runs. The files in `reference/` preserve those measurements and are never read by the optimizer. To compare them with your own run, execute the following in Python from the repository root after running `main.py`.
+Table III reports the desktop run on an AMD Ryzen 7 7800X3D with 32 GB of RAM. Median runtime was 908.99 ms for the MILP and 5.31 ms for HP-first longest remaining time. The original desktop CSV is preserved in `reference/desktop_run.csv`. The optimizer never reads this file. After running the experiment, compare your output with Table III using the following Python snippet.
 
 ```python
 import pandas as pd
 
-for path in ["reference/first_run.csv", "reference/verification_run.csv",
-             "results/policy_comparison.csv"]:
+for path in ["reference/desktop_run.csv", "results/policy_comparison.csv"]:
     df = pd.read_csv(path)
     print(path)
-    print(df.groupby("policy").runtime_s.agg(["median", "mean", "max"]) * 1000)
+    print((df.groupby("policy").runtime_s.agg(["median", "mean", "max"]) * 1000).round(2))
 ```
 
 The output is in milliseconds. Timing includes policy sorting or model construction and solving. It excludes data preparation, evaluation and file output. Runtime varies by machine and run.
@@ -90,6 +89,8 @@ The [dataset](data/README.md) contains 466,867 jobs and 4,278 nodes with 10,412 
 The experiment assumes jobs start at submission and uses recorded durations to estimate remaining work. A job's value equals its requested GPU count times its remaining hours. The results describe offline admission decisions. They do not measure actual GPU utilization or throughput. Pooling capacity by GPU model also leaves out individual server placement and fragmentation.
 
 ## Citation
+
+Please cite the Alibaba dataset and its associated research when using the trace. The associated GFS paper studies predictive Spot-instance management and preemption-aware scheduling; this repository is a separate, deliberately simplified admission-control optimization benchmark.
 
 - Alibaba ClusterData, [Spot GPU trace README](https://github.com/alibaba/clusterdata/tree/master/cluster-trace-v2026-spot-gpu).
 - J. Duan et al., "GFS: A Preemption-aware Scheduling Framework for GPU Clusters with Predictive Spot Instance Management," *Proc. ACM ASPLOS 2026*, vol. 1, pp. 117-131, doi: [10.1145/3760250.3762231](https://doi.org/10.1145/3760250.3762231).
