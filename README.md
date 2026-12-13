@@ -91,8 +91,6 @@ The experiment assumes jobs start at submission and uses recorded durations to e
 
 ## Citation
 
-Please cite the Alibaba dataset and its associated research when using the trace. The associated GFS paper studies predictive Spot-instance management and preemption-aware scheduling; this repository is a separate, deliberately simplified admission-control optimization benchmark.
-
 - Alibaba ClusterData, [Spot GPU trace README](https://github.com/alibaba/clusterdata/tree/master/cluster-trace-v2026-spot-gpu).
 - J. Duan et al., "GFS: A Preemption-aware Scheduling Framework for GPU Clusters with Predictive Spot Instance Management," *Proc. ACM ASPLOS 2026*, vol. 1, pp. 117-131, doi: [10.1145/3760250.3762231](https://doi.org/10.1145/3760250.3762231).
 - SciPy documentation, [`scipy.optimize.milp`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html).
